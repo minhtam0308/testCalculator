@@ -7,12 +7,15 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.ProgressBar;
 
 namespace WindowsFormsApp1
 {
     public partial class Form1 : Form
     {
         private string textCacular = "";
+        private int opend = 0;
+        private int closed = 0;
         //private List<string> list = new List<string>();
         public Form1()
         {
@@ -178,11 +181,56 @@ namespace WindowsFormsApp1
                 var result = dt.Compute(expr, "");
 
                 textBox1.Text = result.ToString();
+                textCacular = textBox1.Text;
             }
             catch
             {
                 MessageBox.Show("Invalid expression!");
             }
+        }
+
+        private void button1_Click_1(object sender, EventArgs e)
+        {
+            double check;
+
+            if (textCacular.Length >= 0)
+            {
+                if (textCacular.Length == 0)
+                {
+                    textCacular = textCacular + "(";
+                    opend++;
+                    return;
+                }
+                if (double.TryParse(textCacular[textCacular.Length - 1].ToString(), out check) && opend > closed)
+                {
+                    textCacular = textCacular + ")";
+                    closed++;
+                }
+                else if (!double.TryParse(textCacular[textCacular.Length - 1].ToString(), out check))
+                {
+                    textCacular = textCacular + "(";
+                    opend++;
+                }
+
+            }
+
+            textBox1.Text = textCacular;
+        }
+
+        private void commaBtn_Click(object sender, EventArgs e)
+        {
+            double check;
+
+            if (textCacular.Length > 0)
+            {
+
+                if (double.TryParse(textCacular[textCacular.Length - 1].ToString(), out check))
+                {
+                    textCacular = textCacular + ".";
+                }
+            }
+
+            textBox1.Text = textCacular;
         }
     }
 }

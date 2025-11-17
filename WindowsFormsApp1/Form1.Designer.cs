@@ -75,6 +75,7 @@
             this.button1.TabIndex = 2;
             this.button1.Text = "()";
             this.button1.UseVisualStyleBackColor = true;
+            this.button1.Click += new System.EventHandler(this.button1_Click_1);
             // 
             // devideBtn
             // 
@@ -225,6 +226,7 @@
             this.commaBtn.TabIndex = 4;
             this.commaBtn.Text = ".";
             this.commaBtn.UseVisualStyleBackColor = true;
+            this.commaBtn.Click += new System.EventHandler(this.commaBtn_Click);
             // 
             // equaBtn
             // 
